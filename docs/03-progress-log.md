@@ -1,4 +1,4 @@
-# Fuse Box — Progress Log
+# Orbit Run — Progress Log
 
 ## 2026-11-25
 - Decided: standalone repo; 3 reels × 3 rows, 5 paylines, FUSE wild; no Redis/sockets (instant game).

@@ -1,4 +1,4 @@
-import { MODEL, payoutFor, verifySpin } from '@fuse-box/slot-math'
+import { MODEL, payoutFor, verifySpin } from '@orbit-run/slot-math'
 
 const sameGrid = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 

@@ -1,5 +1,5 @@
 {
-  "name": "fuse-box",
+  "name": "orbit-run",
   "version": "0.1.0",
   "private": true,
   "description": "Provably-fair 3-reel slot with an exactly-computed RTP (play money).",
@@ -13,9 +13,9 @@
   },
   "scripts": {
     "test": "npm run test --workspaces --if-present",
-    "par-sheet": "npm run par-sheet -w @fuse-box/slot-math",
-    "dev:api": "npm run dev -w @fuse-box/api",
-    "dev:web": "npm run dev -w @fuse-box/web",
-    "db:setup": "npm run db:setup -w @fuse-box/api"
+    "par-sheet": "npm run par-sheet -w @orbit-run/slot-math",
+    "dev:api": "npm run dev -w @orbit-run/api",
+    "dev:web": "npm run dev -w @orbit-run/web",
+    "db:setup": "npm run db:setup -w @orbit-run/api"
   }
 }

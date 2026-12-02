@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { MODEL, REELS, gridFromStops } from '@fuse-box/slot-math'
+import { LINES, MODEL, REELS, gridFromStops } from '@orbit-run/slot-math'
 import { api } from '../api/client.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import ReelWindow from '../components/ReelWindow.jsx'
@@ -17,8 +17,8 @@ import { lineById, lineColor, winningCells } from '../lib/lines.js'
 
 const REEL_LENGTH = REELS[0].length
 // Resting picture before the first spin: shows the wild without lining up a win.
-const IDLE_STOPS = [15, 0, 0]
-const BET_KEY = 'fusebox.bet'
+const IDLE_STOPS = [2, 3, 26]
+const BET_KEY = 'orbitrun.bet'
 const DEFAULT_BET = 100
 
 const readStoredBet = () => {
@@ -50,7 +50,7 @@ function Readout ({ phase, result, reducedMotion }) {
   if (phase === 'spinning') {
     return (
       <div className='readout is-busy'>
-        <span className='readout-label'>Routing current</span>
+        <span className='readout-label'>Reels in flight</span>
         <span className='readout-dots' aria-hidden='true'><i /><i /><i /></span>
       </div>
     )
@@ -59,14 +59,14 @@ function Readout ({ phase, result, reducedMotion }) {
     return (
       <div className='readout'>
         <span className='readout-label'>Ready</span>
-        <span className='readout-hint'>Set a stake and close the circuit</span>
+        <span className='readout-hint'>Set a stake and press Spin</span>
       </div>
     )
   }
   if (payout > 0) {
     return (
       <div className={`readout is-win${mult >= 20 ? ' is-big' : ''}`}>
-        <span className='readout-label'>Circuit closed</span>
+        <span className='readout-label'>Win</span>
         <span className='readout-amount mono'>+{formatCredits(shown)}</span>
         <span className='readout-mult mono'>{formatMultiplier(mult)}<small> total</small></span>
       </div>
@@ -74,8 +74,8 @@ function Readout ({ phase, result, reducedMotion }) {
   }
   return (
     <div className='readout is-dead'>
-      <span className='readout-label'>No circuit</span>
-      <span className='readout-hint'>Stake {formatCredits(result.amount)} — try again</span>
+      <span className='readout-label'>No win</span>
+      <span className='readout-hint'>Stake {formatCredits(result.amount)}. Spin again</span>
     </div>
   )
 }
@@ -218,7 +218,8 @@ export default function PlayPage () {
 
   const minBet = settings?.minBet
   const maxBet = settings?.maxBet
-  const clamp = (x) => Math.min(maxBet, Math.max(minBet, x))
+  // Stakes split evenly over the paylines, so the quick buttons snap to a multiple of the line count.
+  const clamp = (x) => Math.min(maxBet, Math.max(minBet, Math.round(x / LINES) * LINES))
   const adjust = (fn) => {
     if (!settings) return
     const current = parseCredits(betText) ?? minBet
@@ -231,6 +232,7 @@ export default function PlayPage () {
     if (settings && !enabled) return 'The game is switched off right now.'
     if (settings && amount < settings.minBet) return `The minimum stake is ${formatCredits(settings.minBet)}.`
     if (settings && amount > settings.maxBet) return `The maximum stake is ${formatCredits(settings.maxBet)}.`
+    if (amount % LINES !== 0) return `The stake is split over ${LINES} lines, so use a multiple of ${formatCredits(LINES)}.`
     if (typeof balance === 'number' && amount > balance) return 'Not enough credits for that stake. Top up from the faucet in your Wallet.'
     return null
   }
@@ -330,14 +332,14 @@ export default function PlayPage () {
   return (
     <div className='page play-page'>
       <div className='play-grid'>
-        <section className={`machine plate${phase === 'result' && wins.length ? ' is-live' : ''}`} aria-label='Fuse Box slot'>
+        <section className={`machine plate${phase === 'result' && wins.length ? ' is-live' : ''}`} aria-label='Orbit Run slot'>
           <div className='machine-head'>
             <div className='machine-title'>
-              <h1 className='stencil'>Main panel</h1>
-              <span className='muted small'>3 reels · 5 circuits · FUSE is wild</span>
+              <h1 className='stencil'>Orbit Run</h1>
+              <span className='muted small'>3 reels and 5 paylines. Black Hole is wild and doubles wins.</span>
             </div>
             <div className='machine-tags'>
-              {rtpText && <span className='tag-plate mono' title='Exact return to player over all 27,000 reel combinations'>RTP {rtpText}</span>}
+              {rtpText && <span className='tag-plate mono' title='Exact return to player over all 32,768 reel combinations'>RTP {rtpText}</span>}
               <span className={`status-led ${enabled ? 'is-on' : 'is-off'}`}>{enabled ? 'Live' : 'Off'}</span>
             </div>
           </div>
@@ -426,7 +428,7 @@ export default function PlayPage () {
           </section>
 
           <section className='plate side-panel'>
-            <h2 className='panel-title'>Circuits (paylines)</h2>
+            <h2 className='panel-title'>Paylines</h2>
             <PaylinesLegend lit={litLines} />
           </section>
 

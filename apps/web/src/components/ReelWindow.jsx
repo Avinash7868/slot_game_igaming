@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { SymbolIcon, symbolName } from './Symbols.jsx'
 import { VIEW_H, VIEW_W, lineById, lineColor, linePoints, terminals } from '../lib/lines.js'
 
-// The strip is two copies of the real reel: any offset in [0, 30) plus the three visible rows
+// The strip is two copies of the real reel: any offset in [0, 32) plus the three visible rows
 // (and the partly visible fourth while moving) stays inside it, and the wrap is seamless.
 export const STRIP_COPIES = 2
 

@@ -1,4 +1,4 @@
-import { PAYLINES } from '@fuse-box/slot-math'
+import { PAYLINES } from '@orbit-run/slot-math'
 import { lineColor } from '../lib/lines.js'
 
 const S = 10

@@ -1,7 +1,7 @@
-import { PAYLINES } from '@fuse-box/slot-math'
+import { PAYLINES } from '@orbit-run/slot-math'
 
-export const LINE_COLORS = { 1: '#37e8ff', 2: '#b8ff3c', 3: '#ff8a3d', 4: '#c38bff', 5: '#ff5c9a' }
-export const lineColor = (id) => LINE_COLORS[id] || '#37e8ff'
+export const LINE_COLORS = { 1: '#8fd8ff', 2: '#ffd678', 3: '#ff9b6a', 4: '#c3a6ff', 5: '#7ee8c0' }
+export const lineColor = (id) => LINE_COLORS[id] || '#8fd8ff'
 export const lineById = (id) => PAYLINES.find((l) => l.id === id)
 
 // Overlay geometry in viewBox units: three 100×100 cells per reel, 10-unit gutters between reels.

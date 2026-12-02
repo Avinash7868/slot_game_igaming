@@ -1,5 +1,5 @@
 const BASE = '/api/v1'
-const TOKEN_KEY = 'fusebox.token'
+const TOKEN_KEY = 'orbitrun.token'
 
 export class ApiError extends Error {
   constructor ({ status = 0, code = 'NETWORK_ERROR', message = 'Request failed', details = [] } = {}) {

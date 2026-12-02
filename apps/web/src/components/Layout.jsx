@@ -12,9 +12,9 @@ export default function Layout () {
     <div className='app'>
       <header className='topbar'>
         <div className='topbar-inner'>
-          <Link to='/' className='brand' aria-label='Fuse Box home'>
+          <Link to='/' className='brand' aria-label='Orbit Run home'>
             <BrandMark />
-            <span className='wordmark'>FUSE<span className='wordmark-box'>BOX</span></span>
+            <span className='wordmark'>Orbit Run</span>
           </Link>
 
           <nav className='nav' aria-label='Main'>
@@ -54,7 +54,7 @@ export default function Layout () {
       </main>
 
       <footer className='footer'>
-        Fuse Box is a provably-fair demo slot. Credits have no value and cannot be bought or withdrawn.
+        Orbit Run is a provably-fair demo slot. Credits have no value and cannot be bought or withdrawn.
       </footer>
     </div>
   )

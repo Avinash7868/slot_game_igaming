@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
-import { MODEL, analyzeModel, sha256Hex, verifySpin } from '@fuse-box/slot-math'
+import { MODEL, analyzeModel, sha256Hex, verifySpin } from '@orbit-run/slot-math'
 import { api } from '../api/client.js'
 import MiniGrid from '../components/MiniGrid.jsx'
 import Paytable from '../components/Paytable.jsx'
@@ -224,7 +224,7 @@ export default function FairnessPage () {
 
   const recompute = () => {
     setComputing(true)
-    // Yield a frame so "Computing…" paints before the 27,000-combination walk blocks the thread.
+    // Yield a frame so "Computing…" paints before the 32,768-combination walk blocks the thread.
     setTimeout(() => {
       const t0 = performance.now()
       const a = analyzeModel(MODEL)
@@ -262,7 +262,7 @@ export default function FairnessPage () {
             The verifier below runs the exact code the server uses.
           </li>
           <li>
-            <strong>Exact odds.</strong> The return to player isn't estimated from a simulation: all 30 × 30 × 30 = 27,000 reel combinations
+            <strong>Exact odds.</strong> The return to player isn't estimated from a simulation: all 32 × 32 × 32 = 32,768 reel combinations
             are evaluated, so the RTP is an exact fraction.
           </li>
         </ol>
@@ -288,7 +288,7 @@ export default function FairnessPage () {
         <div className='model-check'>
           {matches !== null && <Check ok={matches}>{matches ? 'The model the server publishes matches the one this verifier runs' : 'The server publishes a different model from the one this verifier runs'}</Check>}
           <button type='button' className='btn btn-ghost btn-sm' onClick={recompute} disabled={computing}>
-            {computing ? 'Computing…' : 'Recompute all 27,000 in this browser'}
+            {computing ? 'Computing…' : 'Recompute all 32,768 in this browser'}
           </button>
           {local && (
             <span className='small'>
@@ -304,7 +304,7 @@ export default function FairnessPage () {
         <section className='plate'>
           <h2 className='panel-title'>Paytable & symbol counts</h2>
           <Paytable model={model} withCounts />
-          <p className='muted small pt-foot'>Three on a line pay the multiple shown × total stake. FUSE is wild and substitutes for any symbol.</p>
+          <p className='muted small pt-foot'>Three on a line pay the multiple shown × total stake (each of the 5 lines carries a fifth of it). Black Hole is wild: it substitutes for any symbol and doubles the win for each one on the line.</p>
         </section>
         <section className='plate'>
           <h2 className='panel-title'>Paylines</h2>
@@ -324,7 +324,7 @@ export default function FairnessPage () {
       <section className='plate'>
         <div className='panel-head'>
           <h2 className='panel-title'>Reel strips</h2>
-          <span className='muted small'>{highlight ? 'Highlighted: the three rows your verified spin shows' : 'The stop is the top visible row; the next two follow, wrapping at 30'}</span>
+          <span className='muted small'>{highlight ? 'Highlighted: the three rows your verified spin shows' : 'The stop is the top visible row; the next two follow, wrapping at the end of the strip'}</span>
         </div>
         <ReelStrips reels={model.reels || MODEL.reels} highlight={highlight} />
       </section>

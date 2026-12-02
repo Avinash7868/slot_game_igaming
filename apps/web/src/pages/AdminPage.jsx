@@ -163,7 +163,7 @@ export default function AdminPage () {
       <div className='page-head'>
         <div>
           <h1 className='page-title'>Admin</h1>
-          <p className='muted'>Breaker panel: game limits and house performance.</p>
+          <p className='muted'>Game limits and house performance.</p>
         </div>
         <button type='button' className='btn btn-ghost btn-sm' onClick={loadStats} disabled={statsLoading}>
           {statsLoading ? 'Refreshing…' : 'Refresh stats'}

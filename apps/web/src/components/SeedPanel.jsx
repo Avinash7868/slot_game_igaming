@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { randomHex, sha256Hex } from '@fuse-box/slot-math'
+import { randomHex, sha256Hex } from '@orbit-run/slot-math'
 import { api } from '../api/client.js'
 import { Check, ErrorNote, Hash, Loading } from './ui.jsx'
 

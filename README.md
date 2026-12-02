@@ -1,11 +1,11 @@
-# Fuse Box
+# Orbit Run
 
 A **provably-fair 3-reel slot** whose return to player is **computed exactly** — every one of the
 27,000 reel-stop combinations is evaluated — and whose every spin can be re-computed in the browser
 with the same code the server runs. **Play money only.**
 
 ```
-docker compose up        # → http://localhost:5273   (API on :4100)
+docker compose up        # → http://localhost:5280   (API on :4280)
 ```
 
 Demo logins: `alice / password123`, `admin / admin12345`.
@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/2d02d534-939d-4e9a-b3ff-149d7cd5a1ab
 
 ---
 
-## The math model (`fusebox-v1`)
+## The math model (`orbit-v1`)
 
 | | |
 |---|---|
@@ -69,14 +69,14 @@ Everything runs in Docker on Node 22.
 
 ```
 docker compose up                          # postgres, deps, migrate+seed, api, web
-docker compose run --rm install npm test   # all tests (isolated fusebox_test database; stack up)
+docker compose run --rm install npm test   # all tests (isolated orbitrun_test database; stack up)
 docker compose down -v                     # stop and wipe data
 ```
 
 | Service | URL |
 |---|---|
-| Web | http://localhost:5273 |
-| API | http://localhost:4100/api/v1 (health: `/health`) |
-| Postgres | `localhost:5434` (fusebox / fusebox) |
+| Web | http://localhost:5280 |
+| API | http://localhost:4280/api/v1 (health: `/health`) |
+| Postgres | `localhost:5434` (orbitrun / orbitrun) |
 
 API contract: [docs/01-design.md §6](docs/01-design.md).

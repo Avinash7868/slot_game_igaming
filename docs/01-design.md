@@ -1,4 +1,4 @@
-# Fuse Box — Design
+# Orbit Run — Design
 
 A provably-fair **3-reel slot** whose return to player is **computed exactly**, not simulated.
 Play money only — no payments, deposits or withdrawals.
@@ -24,7 +24,7 @@ client; a balance that doesn't equal the sum of its ledger; reels whose animatio
 ```
 Browser (React + Vite)  ──REST /api/v1──▶  api (Express 5)  ──SQL──▶  Postgres
         │                                       │
-        └──── @fuse-box/slot-math ◀─────────────┘   (same maths in browser and server)
+        └──── @orbit-run/slot-math ◀─────────────┘   (same maths in browser and server)
 ```
 
 No Redis and no sockets: a spin is a single synchronous request, and its response carries the new
@@ -33,7 +33,7 @@ balance. Keeping infrastructure to what the game needs is deliberate.
 Stack: Node 22 (ESM), Express 5, `pg` with hand-written SQL migrations, Ajv 8, JWT + bcrypt, pino,
 Vitest + Supertest. Web: React 19, Vite, react-router, plain CSS, inline SVG symbols.
 
-## 3. Math model `fusebox-v1` (`packages/slot-math`)
+## 3. Math model `orbit-v1` (`packages/slot-math`)
 
 - 3 reels × 3 visible rows. Each reel strip has 30 stops: FUSE 1, SPARK 2, BATTERY 3, BULB 5, PLUG 8, SWITCH 11.
 - **FUSE is wild** (substitutes any symbol). Three FUSE pay their own line pay.
@@ -95,9 +95,9 @@ Errors: `{error: {code, message, details?: [{location, path, message}]}}`.
 
 ## 7. Testing
 - slot-math: exact RTP (25935/27000), closed-form cross-check, wild rules, grid wrap, uniform stops, verification, 200k-spin convergence.
-- api (real Postgres, isolated `fusebox_test` DB): auth, Ajv rejections, spin settlement vs the shared engine,
+- api (real Postgres, isolated `orbitrun_test` DB): auth, Ajv rejections, spin settlement vs the shared engine,
   ledger invariant, concurrent spins (no reused nonce, no overdraw), seed rotation + verification,
   response whitelist (no unrevealed seed), admin authz + settings, stats.
 
 ## 8. Running
-`docker compose up` → web http://localhost:5273, api http://localhost:4100. Logins: `alice / password123`, `admin / admin12345`.
+`docker compose up` → web http://localhost:5280, api http://localhost:4280. Logins: `alice / password123`, `admin / admin12345`.

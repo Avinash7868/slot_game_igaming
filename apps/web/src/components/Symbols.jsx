@@ -1,101 +1,95 @@
-// Flat fills only: these render ~180 times inside the reel strips, and gradient/filter ids would
-// collide across instances. Glow comes from a CSS drop-shadow keyed on the symbol class.
+// Flat fills only: these render ~190 times inside the reel strips, and gradient/filter/mask ids
+// would collide across instances. Glow comes from a CSS drop-shadow keyed on the symbol class.
 
-const NAMES = { FUSE: 'Fuse (wild)', SPARK: 'Spark', BATTERY: 'Battery', BULB: 'Bulb', PLUG: 'Plug', SWITCH: 'Switch' }
+const NAMES = { BLACK_HOLE: 'Black Hole (wild)', COMET: 'Comet', PLANET: 'Ringed Planet', SATELLITE: 'Satellite', MOON: 'Moon', STAR: 'Star' }
 
 export const symbolName = (id) => NAMES[id] || id
 
-function Fuse () {
+// The wild: a dark core inside a tilted orange accretion disk, with its x2 rule printed on it.
+function BlackHole () {
   return (
     <>
-      <rect x='4' y='12' width='13' height='26' rx='3' fill='#a86f00' />
-      <rect x='47' y='12' width='13' height='26' rx='3' fill='#a86f00' />
-      <rect x='4' y='12' width='13' height='5' rx='2' fill='#ffd15c' />
-      <rect x='47' y='12' width='13' height='5' rx='2' fill='#ffd15c' />
-      <path d='M9 18 V36 M13 18 V36 M51 18 V36 M55 18 V36' stroke='#5c3d00' strokeWidth='1.4' />
-      <rect x='16' y='16' width='32' height='18' rx='2' fill='#2b1f06' stroke='#ffb300' strokeWidth='1.6' />
-      <rect x='18' y='18' width='28' height='2.5' rx='1' fill='#fff' opacity='0.18' />
-      <polyline points='17,25 21,25 24,20 28,30 32,20 36,30 40,20 43,25 47,25' fill='none' stroke='#ff7a00' strokeWidth='4.5' strokeLinejoin='round' strokeLinecap='round' opacity='0.55' />
-      <polyline points='17,25 21,25 24,20 28,30 32,20 36,30 40,20 43,25 47,25' fill='none' stroke='#fff3c4' strokeWidth='1.6' strokeLinejoin='round' strokeLinecap='round' />
-      <rect x='9' y='41' width='46' height='17' rx='2.5' fill='#ffb300' />
-      <path d='M9 41 h5 l-5 6 z M55 58 h-5 l5 -6 z' fill='#1a1405' opacity='0.85' />
-      <text x='32' y='54' textAnchor='middle' fontSize='12.5' fontWeight='700' letterSpacing='1.6' fill='#1a1405' fontFamily='Chakra Petch, system-ui, sans-serif'>WILD</text>
+      <ellipse cx='32' cy='27' rx='29' ry='10' fill='none' stroke='#7a2c05' strokeWidth='7' transform='rotate(-14 32 27)' />
+      <ellipse cx='32' cy='27' rx='29' ry='10' fill='none' stroke='#ff7a2f' strokeWidth='3.2' transform='rotate(-14 32 27)' />
+      <circle cx='32' cy='27' r='14.5' fill='#ffd2a8' />
+      <circle cx='32' cy='27' r='12.5' fill='#050a1a' />
+      {/* front half of the disk crosses over the core */}
+      <path d='M4.4 33.5 A29 10 -14 0 0 59.6 20.5' fill='none' stroke='#ffa564' strokeWidth='3.2' transform='rotate(0)' />
+      <rect x='15' y='45' width='34' height='15' rx='7.5' fill='#ff7a2f' />
+      <text x='32' y='56.6' textAnchor='middle' fontSize='11' fontWeight='800' fill='#220c00' fontFamily='Archivo, system-ui, sans-serif' style={{ fontStretch: '125%' }}>WILD</text>
     </>
   )
 }
 
-function Spark () {
+function Comet () {
   return (
     <>
-      <path d='M39 3 L14 35 H29 L22 61 L50 25 H35 L44 3 Z' fill='#0f3c48' stroke='#2fe6ff' strokeWidth='2.6' strokeLinejoin='round' />
-      <path d='M37 9 L21 31 H33 L29 48 L44 29 H31 L37 9 Z' fill='#2fe6ff' />
-      <path d='M35 13 L27 25' stroke='#e6fdff' strokeWidth='2' strokeLinecap='round' />
-      <path d='M8 14 L13 18 M10 24 H15 M52 42 L57 46 M50 50 L54 56 M55 34 H60' stroke='#2fe6ff' strokeWidth='2.2' strokeLinecap='round' />
+      <path d='M44 14 L8 54 L14 56 L48 22 Z' fill='#1f4d75' />
+      <path d='M44 14 L14 48 L18 50 L48 20 Z' fill='#8fd8ff' opacity='0.55' />
+      <path d='M42 17 L22 40' stroke='#eef8ff' strokeWidth='2' strokeLinecap='round' opacity='0.7' />
+      <circle cx='46' cy='18' r='11' fill='#8fd8ff' />
+      <circle cx='46' cy='18' r='6.5' fill='#eef8ff' />
+      <circle cx='43.5' cy='15.5' r='2.2' fill='#ffffff' />
     </>
   )
 }
 
-function Battery () {
+function Planet () {
   return (
     <>
-      <rect x='25' y='4' width='14' height='7' rx='1.5' fill='#3ee07f' />
-      <rect x='16' y='10' width='32' height='50' rx='5' fill='#0d2a19' stroke='#3ee07f' strokeWidth='3' />
-      <rect x='21' y='45' width='22' height='9' rx='1.5' fill='#3ee07f' />
-      <rect x='21' y='34' width='22' height='9' rx='1.5' fill='#3ee07f' />
-      <rect x='21' y='23' width='22' height='9' rx='1.5' fill='#3ee07f' opacity='0.85' />
-      <rect x='21' y='15' width='22' height='6' rx='1.5' fill='#3ee07f' opacity='0.25' />
-      <path d='M28.5 18 h7 M32 14.5 v7' stroke='#d8ffe7' strokeWidth='1.8' strokeLinecap='round' />
-      <rect x='20' y='12' width='3' height='44' rx='1.5' fill='#fff' opacity='0.12' />
+      {/* back half of the ring, then the planet, then the front half */}
+      <path d='M5 38 A28 9 -18 0 1 59 21' fill='none' stroke='#b98a5a' strokeWidth='3.5' />
+      <circle cx='32' cy='30' r='17' fill='#e8b06e' />
+      <path d='M16.5 24 Q32 21 47.5 24 L48.8 28 Q32 25 15.2 28 Z' fill='#c98647' />
+      <path d='M15.3 34 Q32 31 48.7 34 L47.6 37.5 Q32 35 16.4 37.5 Z' fill='#f3cf9a' />
+      <path d='M22 16.5 Q28 14 34 14' fill='none' stroke='#fff3dc' strokeWidth='2' strokeLinecap='round' opacity='0.6' />
+      <path d='M5 38 A28 9 -18 0 0 59 21' fill='none' stroke='#eee7d6' strokeWidth='3.5' />
     </>
   )
 }
 
-function Bulb () {
+function Satellite () {
   return (
     <>
-      <path d='M8 25 H12.5 M51.5 25 H56 M13 8 L16.5 11.5 M51 8 L47.5 11.5 M32 1.5 V5' stroke='#ffe14d' strokeWidth='2.4' strokeLinecap='round' />
-      <path d='M32 8 C21 8 14.5 15.5 14.5 25 C14.5 32 19 36 22.5 40 L23.5 44 H40.5 L41.5 40 C45 36 49.5 32 49.5 25 C49.5 15.5 43 8 32 8 Z' fill='#3b3410' stroke='#ffe14d' strokeWidth='2.6' strokeLinejoin='round' />
-      <circle cx='32' cy='24' r='10' fill='#ffe14d' opacity='0.32' />
-      <path d='M26.5 39 V30 L29 25 L32 30 L35 25 L37.5 30 V39' fill='none' stroke='#fff8c9' strokeWidth='2' strokeLinejoin='round' strokeLinecap='round' />
-      <path d='M20.5 22 C21.5 16 25 13 29 12' fill='none' stroke='#fff' strokeWidth='2' strokeLinecap='round' opacity='0.35' />
-      <rect x='23' y='44' width='18' height='4.5' rx='1.2' fill='#aab3bc' />
-      <rect x='23.5' y='49' width='17' height='4.5' rx='1.2' fill='#87909a' />
-      <path d='M27 54 H37 L35 59 H29 Z' fill='#5e666f' />
+      <rect x='3' y='24' width='17' height='14' rx='1.5' fill='#2f56b8' stroke='#8fd8ff' strokeWidth='1.4' />
+      <rect x='44' y='24' width='17' height='14' rx='1.5' fill='#2f56b8' stroke='#8fd8ff' strokeWidth='1.4' />
+      <path d='M8.7 24 V38 M14.3 24 V38 M3 31 H20 M49.7 24 V38 M55.3 24 V38 M44 31 H61' stroke='#8fd8ff' strokeWidth='0.9' opacity='0.7' />
+      <path d='M20 31 H24 M40 31 H44' stroke='#9aa3c2' strokeWidth='2.2' />
+      <rect x='24' y='22' width='16' height='18' rx='2.5' fill='#dfe3f2' />
+      <rect x='24' y='34' width='16' height='6' rx='1' fill='#9aa3c2' />
+      <path d='M32 22 V15' stroke='#dfe3f2' strokeWidth='2' />
+      <path d='M24 15 Q32 7 40 15 Z' fill='#eee7d6' />
+      <circle cx='32' cy='13.5' r='1.6' fill='#ff7a2f' />
+      <path d='M28 46 V52 M36 46 V52 M28 40 V46 H36 V40' fill='none' stroke='#9aa3c2' strokeWidth='1.6' />
     </>
   )
 }
 
-function Plug () {
+function Moon () {
   return (
     <>
-      <rect x='21' y='5' width='6' height='17' rx='1.5' fill='#c9d0d7' />
-      <rect x='37' y='5' width='6' height='17' rx='1.5' fill='#c9d0d7' />
-      <rect x='22.5' y='7' width='1.6' height='13' fill='#fff' opacity='0.6' />
-      <rect x='38.5' y='7' width='1.6' height='13' fill='#fff' opacity='0.6' />
-      <path d='M15 21 H49 V33 C49 41 44 46 37 47 H27 C20 46 15 41 15 33 Z' fill='#ff4d5e' />
-      <path d='M15 21 H49 V25 H15 Z' fill='#ff8a95' />
-      <path d='M21 31 H43 M23 37 H41' stroke='#8a1622' strokeWidth='2' strokeLinecap='round' />
-      <path d='M32 47 V52 C32 57 36 59 41 59 H58' fill='none' stroke='#ff4d5e' strokeWidth='5' strokeLinecap='round' />
+      <path d='M38 6 A26 26 0 1 0 54 48 A21 21 0 1 1 38 6 Z' fill='#eee7d6' />
+      <circle cx='19' cy='26' r='4' fill='#c9c0aa' />
+      <circle cx='25' cy='43' r='3' fill='#c9c0aa' />
+      <circle cx='14' cy='38' r='2' fill='#c9c0aa' />
+      <circle cx='29' cy='15' r='2.2' fill='#c9c0aa' />
+      <path d='M14 18 A22 22 0 0 0 12 30' fill='none' stroke='#ffffff' strokeWidth='2' strokeLinecap='round' opacity='0.5' />
     </>
   )
 }
 
-function Switch () {
+function Star () {
   return (
     <>
-      <rect x='13' y='4' width='38' height='56' rx='6' fill='#1e1833' stroke='#a98bff' strokeWidth='2.6' />
-      <circle cx='32' cy='10' r='2.2' fill='#a98bff' />
-      <circle cx='32' cy='54' r='2.2' fill='#a98bff' />
-      <path d='M30.8 10 h2.4 M30.8 54 h2.4' stroke='#1e1833' strokeWidth='1' />
-      <rect x='24' y='17' width='16' height='30' rx='8' fill='#0b0914' stroke='#6c58b8' strokeWidth='1.6' />
-      <rect x='26.5' y='13' width='11' height='21' rx='5.5' fill='#a98bff' />
-      <rect x='28.5' y='15' width='3' height='15' rx='1.5' fill='#fff' opacity='0.45' />
-      <path d='M18 24 h3 M18 40 h3' stroke='#a98bff' strokeWidth='2' strokeLinecap='round' opacity='0.7' />
+      <path d='M32 5 L39.6 22.4 L58.5 24.2 L44.2 36.8 L48.4 55.4 L32 45.8 L15.6 55.4 L19.8 36.8 L5.5 24.2 L24.4 22.4 Z' fill='#b8862c' />
+      <path d='M32 9.5 L38.3 24 L54 25.5 L42.1 36 L45.6 51.5 L32 43.5 L18.4 51.5 L21.9 36 L10 25.5 L25.7 24 Z' fill='#ffd678' />
+      <path d='M32 14 L35 24.5 L32 31 Z' fill='#fff1c9' opacity='0.8' />
+      <path d='M54 6 V12 M51 9 H57' stroke='#fff1c9' strokeWidth='1.6' strokeLinecap='round' />
     </>
   )
 }
 
-const ART = { FUSE: Fuse, SPARK: Spark, BATTERY: Battery, BULB: Bulb, PLUG: Plug, SWITCH: Switch }
+const ART = { BLACK_HOLE: BlackHole, COMET: Comet, PLANET: Planet, SATELLITE: Satellite, MOON: Moon, STAR: Star }
 
 export function SymbolIcon ({ id, className = '', label }) {
   const Art = ART[id]

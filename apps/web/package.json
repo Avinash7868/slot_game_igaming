@@ -1,5 +1,5 @@
 {
-  "name": "@fuse-box/web",
+  "name": "@orbit-run/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fuse-box/slot-math": "*",
+    "@orbit-run/slot-math": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.7"

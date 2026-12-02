@@ -51,8 +51,8 @@ export default function LoginPage () {
         <div className='auth-brand'>
           <BrandMark />
           <div>
-            <div className='wordmark'>FUSE<span className='wordmark-box'>BOX</span></div>
-            <div className='muted small'>Provably-fair 3-reel slot · play money</div>
+            <div className='wordmark'>Orbit Run</div>
+            <div className='muted small'>A provably fair 3-reel slot, played with free credits</div>
           </div>
         </div>
 

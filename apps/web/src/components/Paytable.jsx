@@ -1,4 +1,7 @@
-import { MODEL } from '@fuse-box/slot-math'
+import { MODEL } from '@orbit-run/slot-math'
+
+// Pays are published in line bets; players think in total stake, so show both views as x stake.
+const asStake = (model, pay) => formatMultiplier(pay / (model.paylines || MODEL.paylines).length)
 import { SymbolIcon, symbolName } from './Symbols.jsx'
 import { formatMultiplier } from '../lib/format.js'
 
@@ -34,7 +37,7 @@ export default function Paytable ({ model = MODEL, withCounts = false }) {
                     <span>{symbolName(id)}</span>
                   </span>
                 </td>
-                <td className='num mono pt-pay'>{formatMultiplier(paytable[id])}</td>
+                <td className='num mono pt-pay'>{asStake(model, paytable[id])}</td>
                 {reels.map((reel, i) => <td className='num mono' key={i}>{countOn(reel, id)}<span className='muted hide-sm'>/{reel.length}</span></td>)}
               </tr>
             ))}
@@ -53,12 +56,13 @@ export default function Paytable ({ model = MODEL, withCounts = false }) {
               <SymbolIcon id={id} /><SymbolIcon id={id} /><SymbolIcon id={id} />
             </span>
             <span className='pt-name'>{symbolName(id)}</span>
-            <span className='pt-pay mono'>{formatMultiplier(paytable[id])}</span>
+            <span className='pt-pay mono'>{asStake(model, paytable[id])}</span>
           </li>
         ))}
       </ul>
       <p className='pt-note'>
-        <strong>FUSE is wild</strong> — it stands in for any symbol to complete a line, and three FUSE pay {formatMultiplier(paytable[wild])}.
+        <strong>Black Hole is wild.</strong> It stands in for any symbol and doubles the win for each one on the line,
+        so two Black Holes with a Comet pay {asStake(model, paytable.COMET * 4)}. Three Black Holes pay {asStake(model, paytable[wild])}.
         Pays are × your total stake for three of a kind on a line; wins on different lines add up.
       </p>
     </div>
