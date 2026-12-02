@@ -1,3 +1,6 @@
+
+
+
 # Orbit Run
 
 A provably fair 3-reel slot with its own maths model. Its return to player is
@@ -7,7 +10,7 @@ Play money only.
 
 ![Spinning the reels: a win lands, the payline lights up and the balance settles](docs/media/demo.gif)
 
-<!-- VIDEO: drag docs/media/demo-walkthrough.mp4 into the GitHub editor here to get a playable link -->
+https://github.com/user-attachments/assets/7edd0b62-f7e5-4e9f-ba19-b3bbb9524946
 
 ## What it does
 
