@@ -5,7 +5,7 @@ import { pool } from '#src/libs/db.js'
 import { createApp } from '#src/app.js'
 
 const server = http.createServer(createApp())
-server.listen(config.PORT, () => logger.info({ port: config.PORT }, 'fuse box api listening'))
+server.listen(config.PORT, () => logger.info({ port: config.PORT }, 'orbit run api listening'))
 
 const shutdown = async (signal) => {
   logger.info({ signal }, 'shutting down api')

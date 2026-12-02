@@ -1,4 +1,11 @@
+import { LINES } from '@orbit-run/slot-math'
 import { errors } from '#src/errors/app.error.js'
+
+// The bet is split evenly over the paylines, so it must be a whole number of minor units per line.
+// That keeps every payout exact to the cent (line pays are integers, in line bets).
+export const assertLineMultiple = (amount, field = 'Bet') => {
+  if (amount % LINES !== 0) throw errors.unprocessable('BET_NOT_LINE_MULTIPLE', `${field} must split evenly over ${LINES} lines (a multiple of ${(LINES / 100).toFixed(2)})`)
+}
 
 export const toSettings = (row) => ({ enabled: row.enabled, minBet: row.min_bet, maxBet: row.max_bet })
 
@@ -10,8 +17,9 @@ export const getSettings = async (ctx) => {
 }
 
 export const assertSpinAllowed = (settings, amount) => {
-  if (!settings.enabled) throw errors.conflict('GAME_DISABLED', 'Fuse Box is switched off right now')
+  if (!settings.enabled) throw errors.conflict('GAME_DISABLED', 'Orbit Run is switched off right now')
   if (amount < settings.minBet || amount > settings.maxBet) {
     throw errors.unprocessable('BET_OUT_OF_RANGE', `Bet must be between ${(settings.minBet / 100).toFixed(2)} and ${(settings.maxBet / 100).toFixed(2)}`)
   }
+  assertLineMultiple(amount)
 }

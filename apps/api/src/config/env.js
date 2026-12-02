@@ -4,11 +4,11 @@ const schema = {
   type: 'object',
   properties: {
     NODE_ENV: { type: 'string', enum: ['development', 'test', 'production'], default: 'development' },
-    PORT: { type: 'integer', minimum: 1, maximum: 65535, default: 4100 },
+    PORT: { type: 'integer', minimum: 1, maximum: 65535, default: 4280 },
     DATABASE_URL: { type: 'string', pattern: '^postgres(ql)?://' },
     JWT_SECRET: { type: 'string', minLength: 16 },
     JWT_EXPIRES_IN: { type: 'string', default: '12h' },
-    CORS_ORIGIN: { type: 'string', default: 'http://localhost:5273' },
+    CORS_ORIGIN: { type: 'string', default: 'http://localhost:5280' },
     LOG_LEVEL: { type: 'string', enum: ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'], default: 'info' },
     ADMIN_PASSWORD: { type: 'string', minLength: 8, default: 'admin12345' }
   },

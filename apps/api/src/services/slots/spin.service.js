@@ -1,4 +1,4 @@
-import { MODEL_VERSION, payoutFor, spin } from '@fuse-box/slot-math'
+import { MODEL_VERSION, payoutFor, spin } from '@orbit-run/slot-math'
 import { ServiceBase } from '#src/libs/serviceBase.js'
 import { assertSpinAllowed, getSettings } from '#src/helpers/settings.helpers.js'
 import { credit, debit } from '#src/helpers/wallet.helpers.js'

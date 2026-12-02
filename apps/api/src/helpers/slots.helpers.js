@@ -1,6 +1,6 @@
-import { analyzeModel, gridFromStops, MODEL, randomHex, sha256Hex } from '@fuse-box/slot-math'
+import { analyzeModel, gridFromStops, MODEL, randomHex, sha256Hex } from '@orbit-run/slot-math'
 
-// The par sheet is exact and immutable for a model version: compute it once at boot (~27k combos).
+// The par sheet is exact and immutable for a model version: compute it once at boot (~33k combos).
 const analysis = analyzeModel(MODEL)
 export const MODEL_STATS = Object.freeze({
   rtp: analysis.rtp,
@@ -8,6 +8,7 @@ export const MODEL_STATS = Object.freeze({
   combinations: analysis.combinations,
   hitFrequency: analysis.hitFrequency,
   profitableFrequency: analysis.profitableFrequency,
+  wildBoostedFrequency: analysis.wildBoostedFrequency,
   standardDeviation: analysis.standardDeviation,
   maxMultiplier: analysis.maxMultiplier
 })

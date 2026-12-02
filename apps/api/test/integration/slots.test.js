@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { gridFromStops, MODEL, spin, verifySpin } from '@fuse-box/slot-math'
+import { gridFromStops, MODEL, payoutFor, spin, verifySpin } from '@orbit-run/slot-math'
 import { withTransaction } from '#src/libs/db.js'
 import { createContext } from '#src/libs/context.js'
 import { debit } from '#src/helpers/wallet.helpers.js'
@@ -19,7 +19,8 @@ describe('spins', () => {
       const { spin: s, balance } = res.body
       expect(s.nonce).toBe(i)
       expect(s.grid).toEqual(gridFromStops(s.stops))
-      expect(s.payout).toBe(1000 * s.totalMultiplier)
+      expect(s.payout).toBe(payoutFor(1000, s.totalMultiplier))
+      expect(s.totalMultiplier).toBe(s.wins.reduce((sum, w) => sum + w.pay, 0) / MODEL.paylines.length)
       expect(s.wins.reduce((sum, w) => sum + w.payout, 0)).toBe(s.payout)
       expected += s.payout - 1000
       expect(balance).toBe(expected)
@@ -54,6 +55,8 @@ describe('spins', () => {
     expect((await api().post('/api/v1/slots/spins').set(auth(user)).send({ amount: 100, lines: 5 })).status).toBe(400)
     expect((await spinOnce(user, 50)).body.error.code).toBe('BET_OUT_OF_RANGE')
     expect((await spinOnce(user, 20001)).body.error.code).toBe('BET_OUT_OF_RANGE')
+    // 1.02 cannot be split evenly over 5 lines.
+    expect((await spinOnce(user, 102)).body.error.code).toBe('BET_NOT_LINE_MULTIPLE')
     expect((await api().get('/api/v1/wallet').set(auth(user))).body.balance).toBe(100000)
   })
 
@@ -93,7 +96,9 @@ describe('model endpoint', () => {
     const res = await api().get('/api/v1/slots/model')
     expect(res.status).toBe(200)
     expect(res.body.model.reels).toEqual(MODEL.reels)
-    expect(res.body.stats).toMatchObject({ combinations: 27000, totalReturn: 25935, maxMultiplier: 124 })
+    expect(res.body.model).toMatchObject({ version: 'orbit-v1', wild: 'BLACK_HOLE', wildMultiplier: 2 })
+    expect(res.body.stats).toMatchObject({ combinations: 32768, totalReturn: 31605, maxMultiplier: 150 })
+    expect(res.body.stats.rtp).toBe(31605 / 32768)
     expect(res.body.settings).toEqual({ enabled: true, minBet: 100, maxBet: 20000 })
   })
 })

@@ -1,10 +1,11 @@
-import { SYMBOLS } from '@fuse-box/slot-math'
+import { SYMBOLS } from '@orbit-run/slot-math'
 import { arrayOf, clientSeed, emptyBody, hex64, isoDate, money, object, paginationQuery, stake } from '#src/schemas/common.schema.js'
 
 const symbolId = { type: 'string', enum: SYMBOLS.map((s) => s.id) }
 const triple = (items) => arrayOf(items, { minItems: 3, maxItems: 3 })
 
-const win = object({ line: { type: 'integer' }, symbol: symbolId, multiplier: { type: 'number' }, wilds: { type: 'integer' }, payout: money })
+// pay is in line bets (an integer); multiplier = pay / lines, in total bets.
+const win = object({ line: { type: 'integer' }, symbol: symbolId, wilds: { type: 'integer' }, pay: { type: 'integer' }, multiplier: { type: 'number' }, payout: money })
 
 export const spin = object({
   id: { type: 'integer' },
@@ -33,6 +34,7 @@ export const slotsSchemas = {
         rows: { type: 'integer' },
         symbols: arrayOf(object({ id: symbolId, name: { type: 'string' }, wild: { type: 'boolean' } })),
         wild: symbolId,
+        wildMultiplier: { type: 'integer' },
         paytable: object(Object.fromEntries(SYMBOLS.map((s) => [s.id, { type: 'number' }]))),
         paylines: arrayOf(object({ id: { type: 'integer' }, name: { type: 'string' }, rows: triple({ type: 'integer' }) })),
         reels: arrayOf(arrayOf(symbolId))
@@ -43,6 +45,7 @@ export const slotsSchemas = {
         combinations: { type: 'integer' },
         hitFrequency: { type: 'number' },
         profitableFrequency: { type: 'number' },
+        wildBoostedFrequency: { type: 'number' },
         standardDeviation: { type: 'number' },
         maxMultiplier: { type: 'number' }
       }),

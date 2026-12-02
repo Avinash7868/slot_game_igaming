@@ -18,6 +18,7 @@ describe('admin', () => {
     expect((await api().post('/api/v1/slots/spins').set(auth(player)).send({ amount: 100 })).body.error.code).toBe('GAME_DISABLED')
 
     expect((await api().patch('/api/v1/admin/settings').set(auth(admin)).send({ minBet: 5000, maxBet: 1000 })).status).toBe(422)
+    expect((await api().patch('/api/v1/admin/settings').set(auth(admin)).send({ minBet: 101 })).body.error.code).toBe('BET_NOT_LINE_MULTIPLE')
     expect((await api().patch('/api/v1/admin/settings').set(auth(admin)).send({})).status).toBe(400)
     expect((await api().patch('/api/v1/admin/settings').set(auth(admin)).send({ maxBet: 'lots' })).status).toBe(400)
   })
@@ -26,7 +27,7 @@ describe('admin', () => {
     const admin = await createPlayer('boss', { role: 'admin' })
     const empty = await api().get('/api/v1/admin/stats').set(auth(admin))
     expect(empty.body).toMatchObject({ spins: 0, actualRtp: null, hitRate: null, biggestWin: null })
-    expect(empty.body.theoreticalRtp).toBeCloseTo(0.960556, 6)
+    expect(empty.body.theoreticalRtp).toBe(31605 / 32768)
 
     const player = await createPlayer('wes')
     for (let i = 0; i < 10; i++) await api().post('/api/v1/slots/spins').set(auth(player)).send({ amount: 100 })

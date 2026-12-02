@@ -1,5 +1,5 @@
 export { sha256Hex, hmacSha256Hex, randomHex, unitFromHex } from './hash.js'
 export { payoutFor } from './payout.js'
-export { MODEL, MODEL_VERSION, SYMBOLS, PAYTABLE, PAYLINES, REELS, ROWS, WILD } from './model.js'
+export { MODEL, MODEL_VERSION, SYMBOLS, PAYTABLE, PAYLINES, LINES, REELS, ROWS, WILD, WILD_MULTIPLIER } from './model.js'
 export { spinStops, gridFromStops, evaluateLine, evaluateGrid, spin, verifySpin } from './engine.js'
 export { analyzeModel } from './analyze.js'

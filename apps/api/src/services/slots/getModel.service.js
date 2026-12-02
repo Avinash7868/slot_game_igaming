@@ -1,4 +1,4 @@
-import { MODEL } from '@fuse-box/slot-math'
+import { MODEL } from '@orbit-run/slot-math'
 import { ServiceBase } from '#src/libs/serviceBase.js'
 import { getSettings } from '#src/helpers/settings.helpers.js'
 import { MODEL_STATS } from '#src/helpers/slots.helpers.js'
