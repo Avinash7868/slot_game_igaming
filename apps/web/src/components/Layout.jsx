@@ -30,7 +30,7 @@ export default function Layout () {
               ? (
                 <>
                   <Link to='/wallet' className='meter' title='Balance (credits)'>
-                    <span className='meter-value mono'>{formatCredits(balance)}</span>
+                    <span className='meter-value mono' data-testid='balance'>{formatCredits(balance)}</span>
                     <span className='meter-unit'>CR</span>
                   </Link>
                   <span className='username' title={user.username}>{user.username}</span>

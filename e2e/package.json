@@ -1,0 +1,12 @@
+{
+  "name": "orbit-run-e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end tests: the real API and web app in headless Chromium.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

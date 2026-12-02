@@ -49,7 +49,7 @@ function Readout ({ phase, result, reducedMotion }) {
 
   if (phase === 'spinning') {
     return (
-      <div className='readout is-busy'>
+      <div className='readout is-busy' data-testid='readout'>
         <span className='readout-label'>Reels in flight</span>
         <span className='readout-dots' aria-hidden='true'><i /><i /><i /></span>
       </div>
@@ -57,7 +57,7 @@ function Readout ({ phase, result, reducedMotion }) {
   }
   if (phase !== 'result' || !result) {
     return (
-      <div className='readout'>
+      <div className='readout' data-testid='readout'>
         <span className='readout-label'>Ready</span>
         <span className='readout-hint'>Set a stake and press Spin</span>
       </div>
@@ -65,7 +65,7 @@ function Readout ({ phase, result, reducedMotion }) {
   }
   if (payout > 0) {
     return (
-      <div className={`readout is-win${mult >= 20 ? ' is-big' : ''}`}>
+      <div className={`readout is-win${mult >= 20 ? ' is-big' : ''}`} data-testid='readout'>
         <span className='readout-label'>Win</span>
         <span className='readout-amount mono'>+{formatCredits(shown)}</span>
         <span className='readout-mult mono'>{formatMultiplier(mult)}<small> total</small></span>
@@ -73,7 +73,7 @@ function Readout ({ phase, result, reducedMotion }) {
     )
   }
   return (
-    <div className='readout is-dead'>
+    <div className='readout is-dead' data-testid='readout'>
       <span className='readout-label'>No win</span>
       <span className='readout-hint'>Stake {formatCredits(result.amount)}. Spin again</span>
     </div>

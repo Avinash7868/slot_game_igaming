@@ -61,7 +61,7 @@ export default function LoginPage () {
           <button type='button' role='tab' aria-selected={mode === 'register'} className={mode === 'register' ? 'active' : ''} onClick={() => switchMode('register')}>Create account</button>
         </div>
 
-        <h1 className='auth-title'>{mode === 'login' ? 'Clock in' : 'Get 1,000.00 play credits'}</h1>
+        <h1 className='auth-title'>{mode === 'login' ? 'Log in to play' : 'Get 1,000.00 play credits'}</h1>
         {location.state?.expired && <Notice tone='info'>Your session ended. Log in again to keep playing.</Notice>}
 
         <form className='form' onSubmit={submit}>
